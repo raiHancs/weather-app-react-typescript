@@ -4,6 +4,7 @@ import Card from "./components/cards/card";
 import CurrentWeatherCard from "./components/cards/current-weather-card";
 import HourlyWeatherCard from "./components/cards/hourly-weather-card";
 import DailyWeatherCard from "./components/cards/daily-weather-card";
+import AdditionalWeatherInfo from "./components/cards/additional-weather-info";
 
 function App() {
   const { data, isLoading, error } = useQuery({
@@ -18,7 +19,7 @@ function App() {
     return <p>Error: {error.message}</p>;
   }
 
-  console.log(JSON.stringify(data));
+  //console.log(JSON.stringify(data));
   return (
     <>
       {isLoading && <p>Loading...</p>}
@@ -31,7 +32,9 @@ function App() {
           <Card title="Hourly Weather">
             <HourlyWeatherCard hourly={data.hourly} units={{ temp: data.hourly_units.temperature_2m, speed: data.hourly_units.wind_speed_10m }} />
           </Card>
+          <AdditionalWeatherInfo hourly={data.hourly} daily={data.daily} units={data.hourly_units} />
         </div>
+
         <div>
           <Card title="Daily Weather">
           <DailyWeatherCard daily={data.daily} units={{ temp: data.daily_units.temperature_2m_max}} />
